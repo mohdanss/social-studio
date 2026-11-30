@@ -67,7 +67,7 @@ To generate, install and sign in to an agent CLI (`claude` or `codex`), then pre
 | An agent CLI: `claude` (Claude Code) or `codex` | writing posts, scripts and edit plans | signed in with your own account; pick it in Context > Generation command |
 | Google Chrome | rendering images and video frames | driven through Playwright |
 | Python 3 with `playwright` and `pillow` | images | `pip3 install playwright pillow` |
-| ffmpeg | all video | `brew install ffmpeg` or your package manager |
+| ffmpeg 7 or newer | all video | `brew install ffmpeg`, or a [static build](https://ffmpeg.org/download.html) on Linux: older packaged versions (for example Ubuntu 24.04's 6.1) duck music under speech much less |
 | Python 3.11 venv with `faster-whisper`, `numpy`, `pillow`, `playwright` | transcription, captions, faceless videos | see [Video setup](#video-setup) |
 | Kokoro voice model (optional, ~120 MB) | neural voices for faceless videos | without it, voices fall back to macOS system voices |
 
