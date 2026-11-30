@@ -5,6 +5,11 @@
 <p align="center">A local, AI-assisted studio for social media: posts, images and short videos for every product you run.<br>
 Markdown tells the agents how to write. A React app runs the pipeline. Everything stays on your machine.</p>
 
+<p align="center">
+  <a href="https://github.com/mohdanss/social-studio/actions/workflows/ci.yml"><img src="https://github.com/mohdanss/social-studio/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/mohdanss/social-studio" alt="MIT licence"></a>
+</p>
+
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="#screenshots">Screenshots</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="LICENSE">MIT licence</a></p>
 
 ---
