@@ -5,11 +5,13 @@
 <p align="center">A local, AI-assisted studio for social media: posts, images and short videos for every product you run.<br>
 Markdown tells the agents how to write. A React app runs the pipeline. Everything stays on your machine.</p>
 
-<p align="center"><a href="LICENSE">MIT licence</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="#quick-start">Quick start</a></p>
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="#screenshots">Screenshots</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="LICENSE">MIT licence</a></p>
 
 ---
 
 Social Studio turns a short brief ("a LinkedIn post about our new reminder feature") into a finished draft: the text, written to each platform's rules, and an image rendered at the exact size the platform wants. It also makes **faceless videos** (narrated, animated shorts with no one on camera) from a topic or from your own script, and **edits your own talking-head footage** into short vertical clips. Nothing is ever published for you: every post lands on a board as a draft for a person to review, approve and post.
+
+<p align="center"><img src="docs/screenshots/faceless-frames.png" alt="Six frames from the demo faceless video: a myth headline, a myth versus fact card, an icon, a list, moving words and a call to action"></p>
 
 The writing and image work is done by an AI coding agent you already use, [Claude Code](https://docs.anthropic.com/claude-code) or [Codex](https://github.com/openai/codex), running with your own login. Social Studio gives it the rules, the folders, the renderers and a review workflow.
 
@@ -23,6 +25,27 @@ The writing and image work is done by an AI coding agent you already use, [Claud
 - **Sound library.** Royalty-free starter music and effects synthesised on your machine, plus your own uploads with a licence note.
 - **Markdown is the source of truth.** Shared rules, platform rules, post types and one folder per product. Fix a rule once and every future post follows it. The app links every rule it applies back to its file.
 - **Local and private.** Express + SQLite + React on `127.0.0.1`. Posts are plain files you can commit. Speech, voices and rendering all run offline.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/dashboard.png" alt="Dashboard showing what needs review and the pipeline at a glance"><br><b>Dashboard</b>: what needs you today, pipeline health, the next two weeks.</td>
+    <td width="50%"><img src="docs/screenshots/pipeline.png" alt="Pipeline board with posts by status"><br><b>Pipeline</b>: every post from idea to posted, across platforms and products.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/post.png" alt="A LinkedIn post open in the drawer with its image and text"><br><b>Review a post</b>: the rendered image, the text with its character limit, approve, schedule or regenerate.</td>
+    <td><img src="docs/screenshots/generate.png" alt="Generate screen"><br><b>Generate</b>: pick platforms, sizes, product, post type and topic; an agent writes and renders.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/faceless-studio.png" alt="Faceless video studio with a live preview and the scene editor"><br><b>Faceless studio</b>: a live preview of the real video, and the script scene by scene.</td>
+    <td><img src="docs/screenshots/faceless-look.png" alt="The Look tab of the faceless studio"><br><b>Look</b>: theme, light or dark, fonts, colours, motion and captions for one video.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/faceless-new.png" alt="New faceless video form"><br><b>New faceless video</b>: from a topic or your own script, with a format, theme and voice.</td>
+    <td><img src="docs/screenshots/theme-editor.png" alt="Theme editor with typography settings and a live preview"><br><b>Theme editor</b>: build your own themes from 30 open-licence fonts, with a live preview.</td>
+  </tr>
+</table>
 
 ## Quick start
 
@@ -104,6 +127,8 @@ The sidebar also has **Dashboard** (what needs attention), **Plan** (content pla
 
 ## Faceless videos
 
+
+<p align="center"><img src="docs/screenshots/faceless-themes.png" width="900" alt="Faceless videos: the theme gallery"></p>
 
 Narrated, animated shorts with no one on camera: a voice reads the script while animated headlines, numbers, lists, comparisons, charts and icons fill the screen, synced word by word, with captions, a ducked music bed and sound effects. Everything runs on this machine. Open **Faceless** in the sidebar.
 
