@@ -1,0 +1,76 @@
+{
+  "slug": "leafline-brand",
+  "label": "Leafline",
+  "description": "Cream paper and forest green with a soft moss glow. The demo product's brand theme: copy it as a starting point for your own.",
+  "mood": [
+    "calm",
+    "warm",
+    "friendly"
+  ],
+  "appearance": "light",
+  "palettes": {
+    "light": {
+      "bg": "#F6F1E7",
+      "bg2": "#E8EFDF",
+      "text": "#10241A",
+      "muted": "#4E6357",
+      "accent": "#1F6B45",
+      "accent2": "#C9733D",
+      "surface": "#EDE6D8",
+      "on_accent": "#FFFFFF"
+    },
+    "dark": {
+      "bg": "#10241A",
+      "bg2": "#1B3A2A",
+      "text": "#F6F1E7",
+      "muted": "#B9CBBE",
+      "accent": "#7FB069",
+      "accent2": "#E39A68",
+      "surface": "#1F3A2C",
+      "on_accent": "#10241A"
+    }
+  },
+  "fonts": {
+    "display": "Fraunces",
+    "body": "DM Sans",
+    "display_weight": 600,
+    "body_weight": 400,
+    "case": "none",
+    "tracking": "-0.01em"
+  },
+  "background": {
+    "style": "gradient",
+    "grain": 0.04,
+    "vignette": 0,
+    "grid": false
+  },
+  "motion": {
+    "enter": "rise",
+    "transition": "fade",
+    "speed": 0.95,
+    "glow": false
+  },
+  "captions": {
+    "style": "pill",
+    "position": "bottom",
+    "max_words": 3
+  },
+  "emphasis": "color",
+  "chrome": {
+    "progress": true,
+    "letterbox": false,
+    "logo": true
+  },
+  "audio": {
+    "music_tags": [
+      "calm",
+      "warm",
+      "lofi"
+    ],
+    "music_db": -22,
+    "transition_sfx": "swoosh-up",
+    "item_sfx": "pop",
+    "sfx_db": -18
+  },
+  "product": "leafline"
+}

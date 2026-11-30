@@ -1,0 +1,43 @@
+name: Bug report
+description: Something does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. Please remove anything private (product details, customer data, tokens) from logs and screenshots.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Faceless > New video
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Posts and images, Pipeline and schedule, Content plans, Faceless videos, Footage editor, Sounds, Setup and install, Agents and context, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Job log or error
+      description: From the Jobs screen, or the terminal running the server.
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: macOS 15 (Apple Silicon), Node 22, Python 3.11, Claude Code 2.x, commit abc1234
+    validations:
+      required: true

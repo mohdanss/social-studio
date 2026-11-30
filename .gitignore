@@ -1,0 +1,34 @@
+node_modules/
+db/*.db
+db/*.db-*
+web/dist/
+.env
+.claude/settings.local.json
+.DS_Store
+db/plans/
+
+db/render-queue/
+
+# Raw footage for the video editor (large; the edit/ folder next to it is kept)
+content/**/source/
+__pycache__/
+
+# The sound library (music and effects for edited videos): licences differ per track, so each person keeps their own. Make the starter set from the Sounds screen.
+audio/
+
+# B-roll for edited videos (screenshots and clips are often someone else's material; the plan that uses them is kept)
+content/**/broll/
+
+# Faceless videos: voice clips, drafts and frame scratch are rebuilt from the script (script.json, settings.json and post.mp4 are kept)
+content/**/faceless/voice/
+content/**/faceless/draft.mp4
+content/**/faceless/.frames.mp4
+content/**/faceless/still.png
+faceless/.cache/
+
+# Edited videos: the half-size draft and the backup copies of earlier renders are rebuilt or redundant (post.mp4 is kept)
+content/**/edit/draft.mp4
+content/**/.history/render-*/
+
+# Faceless timeline, rebuilt on every render
+content/**/faceless/spec.json

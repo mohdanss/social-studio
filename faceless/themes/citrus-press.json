@@ -1,0 +1,72 @@
+{
+  "slug": "citrus-press",
+  "label": "Citrus press",
+  "description": "Cream and citrus orange with a cropped print motif and crisp cuts.",
+  "mood": [
+    "upbeat",
+    "bright"
+  ],
+  "appearance": "light",
+  "palettes": {
+    "light": {
+      "bg": "#FFFAEB",
+      "bg2": "#F9ECCD",
+      "text": "#352013",
+      "muted": "#654A36",
+      "accent": "#A63E18",
+      "accent2": "#795214",
+      "surface": "#F5E7C3",
+      "on_accent": "#FFFFFF"
+    },
+    "dark": {
+      "bg": "#332418",
+      "bg2": "#402C20",
+      "text": "#FFF4DE",
+      "muted": "#E1C6AD",
+      "accent": "#FFAE73",
+      "accent2": "#F6D06D",
+      "surface": "#543926",
+      "on_accent": "#332418"
+    }
+  },
+  "fonts": {
+    "display": "Archivo Black",
+    "body": "DM Sans",
+    "display_weight": 400,
+    "body_weight": 400,
+    "case": "none",
+    "tracking": "-0.03em"
+  },
+  "background": {
+    "style": "shapes",
+    "grain": 0.07,
+    "vignette": 0,
+    "grid": false
+  },
+  "motion": {
+    "enter": "pop",
+    "transition": "cut",
+    "speed": 1.18,
+    "glow": false
+  },
+  "captions": {
+    "style": "pill",
+    "position": "bottom",
+    "max_words": 3
+  },
+  "emphasis": "color",
+  "chrome": {
+    "progress": false,
+    "letterbox": false
+  },
+  "audio": {
+    "music_tags": [
+      "upbeat",
+      "bright"
+    ],
+    "music_db": -22,
+    "transition_sfx": null,
+    "item_sfx": null,
+    "sfx_db": -18
+  }
+}

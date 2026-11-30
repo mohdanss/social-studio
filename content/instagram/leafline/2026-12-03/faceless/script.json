@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "title": "Myth vs fact: misting and humidity",
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Does misting your plants really raise the humidity?",
+      "visual": {
+        "type": "title",
+        "text": "Misting helps?",
+        "kicker": "Myth"
+      },
+      "emphasis": [
+        "misting"
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "Not for long. A fine mist dries in minutes, and the air goes right back to how it was.",
+      "visual": {
+        "type": "compare",
+        "left": {
+          "label": "Myth",
+          "text": "Misting keeps the air humid"
+        },
+        "right": {
+          "label": "Fact",
+          "text": "The mist dries in minutes"
+        }
+      },
+      "emphasis": [
+        "minutes"
+      ]
+    },
+    {
+      "id": "s3",
+      "narration": "Water left sitting on the leaves can even invite fungus, especially on fuzzy leaves.",
+      "visual": {
+        "type": "icon",
+        "icon": "\ud83c\udf44",
+        "text": "Wet leaves invite fungus"
+      },
+      "emphasis": [
+        "fungus"
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "What actually works? Group your plants together, add a pebble tray, or run a small humidifier.",
+      "visual": {
+        "type": "list",
+        "title": "What actually works",
+        "items": [
+          "Group plants together",
+          "A pebble tray",
+          "A small humidifier"
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "narration": "So why does the myth stick around? Misting feels like care, and the leaves look fresh for a moment.",
+      "visual": {
+        "type": "kinetic"
+      },
+      "emphasis": [
+        "care"
+      ]
+    },
+    {
+      "id": "s6",
+      "narration": "Got a plant myth you want busted? Drop it in the comments.",
+      "visual": {
+        "type": "outro",
+        "text": "Your plant myth?",
+        "sub": "Drop it in the comments"
+      }
+    }
+  ]
+}

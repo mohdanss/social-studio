@@ -1,0 +1,26 @@
+{
+  "slug": "how-to",
+  "label": "How-to",
+  "description": "Teach a quick process in clear numbered steps, then show the result.",
+  "example_topic": "How to remember anything with the memory palace technique",
+  "seconds": [
+    35,
+    60
+  ],
+  "theme": "tidal-glass",
+  "voice": "warm-narrator",
+  "captions": "auto",
+  "structure": [
+    "title: the outcome the viewer gets (\"Remember anything in 3 steps\")",
+    "kinetic: why the usual way fails, one sentence",
+    "one scene per step (3 to 5), kicker \"Step 1\" etc., narration starts with the action verb",
+    "steps: a recap of all the steps",
+    "outro: save this for later"
+  ],
+  "pacing": {
+    "lead": 0.25,
+    "gap": 0.3,
+    "tail": 1.4
+  },
+  "guidance": "Every step must be something the viewer can do right now. Start each step with a verb."
+}

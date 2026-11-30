@@ -1,0 +1,25 @@
+{
+  "slug": "listicle",
+  "label": "Top-5 list",
+  "description": "A numbered countdown or list: hook, items one by one, a recap and a call to action.",
+  "example_topic": "5 free tools every small business should be using",
+  "seconds": [
+    40,
+    60
+  ],
+  "theme": "citrus-press",
+  "voice": "hype-host",
+  "captions": "auto",
+  "structure": [
+    "title: the promise, with the number in it (\"5 tools that ...\")",
+    "one scene per item (3 to 7 items): a kinetic or icon scene whose narration names the item first, then one line on why it matters. Give each item scene a kicker like \"#1\"",
+    "list: a recap scene listing every item, narration a quick run-through",
+    "outro: ask which one they would add, or to follow for part two"
+  ],
+  "pacing": {
+    "lead": 0.2,
+    "gap": 0.2,
+    "tail": 1.2
+  },
+  "guidance": "Fast. Name each item in its first three words. Items should be parallel in form. Keep each item scene to one or two sentences."
+}

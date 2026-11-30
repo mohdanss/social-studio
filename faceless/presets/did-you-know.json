@@ -1,0 +1,25 @@
+{
+  "slug": "did-you-know",
+  "label": "Did you know?",
+  "description": "A single fascinating fact, quick: hook, the fact, the twist, a sign-off. Very short.",
+  "example_topic": "Octopuses have three hearts",
+  "seconds": [
+    18,
+    32
+  ],
+  "theme": "tidal-glass",
+  "voice": "upbeat-creator",
+  "captions": "auto",
+  "structure": [
+    "title: \"Did you know...\" or a startling one-line claim",
+    "stat or icon: the fact itself, with the number or object big on screen",
+    "kinetic: the twist or why it is true, one or two sentences",
+    "outro: a one-line sign-off (follow for a fact a day)"
+  ],
+  "pacing": {
+    "lead": 0.2,
+    "gap": 0.25,
+    "tail": 1.2
+  },
+  "guidance": "Four or five scenes in total. The fact has to be true and checkable: never invent numbers."
+}

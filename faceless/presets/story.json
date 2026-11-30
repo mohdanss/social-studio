@@ -1,0 +1,27 @@
+{
+  "slug": "story",
+  "label": "Mini documentary",
+  "description": "A short true story told with suspense: cold open, build-up, the turn, the ending, the lesson.",
+  "example_topic": "The man who sold the Eiffel Tower twice",
+  "seconds": [
+    60,
+    90
+  ],
+  "theme": "iris-afterglow",
+  "voice": "deep-storyteller",
+  "captions": "on",
+  "structure": [
+    "title: a cold open from the most dramatic moment, with a kicker like a year or a place",
+    "kinetic or icon: set the scene (who, where, when)",
+    "three to five scenes that build tension; use quote for real quotes, stat for real numbers, steps for a sequence of events",
+    "kinetic: the turn or the reveal",
+    "kinetic: how it ended and what it says about us",
+    "outro: follow for more stories like this"
+  ],
+  "pacing": {
+    "lead": 0.4,
+    "gap": 0.45,
+    "tail": 1.8
+  },
+  "guidance": "Past tense, concrete details, short sentences that build. Stick to the documented facts: no invented dialogue in quote scenes."
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "explainer",
+  "label": "Explainer",
+  "description": "One idea, explained clearly: hook, why it matters, three beats, takeaway.",
+  "example_topic": "Why your phone battery dies faster in the cold",
+  "seconds": [
+    40,
+    60
+  ],
+  "theme": "cobalt-ice",
+  "voice": "warm-narrator",
+  "captions": "auto",
+  "structure": [
+    "title: the hook as a question or a surprising claim, under 3 seconds of narration",
+    "kinetic: why it matters to the viewer, one sentence",
+    "three scenes that each carry one beat of the explanation; use stat, compare, icon or steps where the beat has a number, a contrast, an object or a sequence",
+    "kinetic: the takeaway in one sentence the viewer could repeat to a friend",
+    "outro: a short call to action (follow for more, comment, save)"
+  ],
+  "pacing": {
+    "lead": 0.25,
+    "gap": 0.3,
+    "tail": 1.4
+  },
+  "guidance": "Plain words, short sentences, one idea per scene. Every scene should change what is on screen. No more than about 25 words of narration in any one scene."
+}

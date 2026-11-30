@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "sample": "Here's something most people never notice, and once you see it, you can't unsee it.",
+  "voices": [
+    { "id": "warm-narrator", "label": "Warm narrator", "description": "Friendly American woman. The safe default for explainers and tips.", "gender": "female", "accent": "American", "tone": ["warm", "friendly"],
+      "engine": "kokoro", "voice": "af_heart", "lang": "en-us", "speed": 1.0, "fallback": { "engine": "say", "voice": "Samantha", "rate": 185 } },
+    { "id": "clear-explainer", "label": "Clear explainer", "description": "Even, confident American man. Tech and business explainers.", "gender": "male", "accent": "American", "tone": ["clear", "confident"],
+      "engine": "kokoro", "voice": "am_michael", "lang": "en-us", "speed": 1.02, "fallback": { "engine": "say", "voice": "Reed (English (US))", "rate": 185 } },
+    { "id": "documentary-uk", "label": "Documentary (UK)", "description": "Measured British man. History, science, mini-documentaries.", "gender": "male", "accent": "British", "tone": ["measured", "authoritative"],
+      "engine": "kokoro", "voice": "bm_george", "lang": "en-gb", "speed": 0.95, "fallback": { "engine": "say", "voice": "Daniel", "rate": 170 } },
+    { "id": "british-host", "label": "British host", "description": "Bright British woman. Lifestyle, culture, quick facts.", "gender": "female", "accent": "British", "tone": ["bright", "polished"],
+      "engine": "kokoro", "voice": "bf_emma", "lang": "en-gb", "speed": 1.0, "fallback": { "engine": "say", "voice": "Flo (English (UK))", "rate": 180 } },
+    { "id": "deep-storyteller", "label": "Deep storyteller", "description": "Low, slow American man. Stories, mysteries, suspense.", "gender": "male", "accent": "American", "tone": ["deep", "dramatic"],
+      "engine": "kokoro", "voice": "am_fenrir", "lang": "en-us", "speed": 0.9, "fallback": { "engine": "say", "voice": "Ralph", "rate": 165 } },
+    { "id": "hype-host", "label": "Hype host", "description": "Fast, upbeat American man. Listicles, hot takes, trends.", "gender": "male", "accent": "American", "tone": ["energetic", "punchy"],
+      "engine": "kokoro", "voice": "am_puck", "lang": "en-us", "speed": 1.12, "fallback": { "engine": "say", "voice": "Eddy (English (US))", "rate": 200 } },
+    { "id": "upbeat-creator", "label": "Upbeat creator", "description": "Lively American woman. Fun facts, how-tos, product tips.", "gender": "female", "accent": "American", "tone": ["lively", "playful"],
+      "engine": "kokoro", "voice": "af_bella", "lang": "en-us", "speed": 1.06, "fallback": { "engine": "say", "voice": "Shelley (English (US))", "rate": 195 } },
+    { "id": "calm-guide", "label": "Calm guide", "description": "Soft, unhurried American woman. Wellness, habits, gentle advice.", "gender": "female", "accent": "American", "tone": ["calm", "soothing"],
+      "engine": "kokoro", "voice": "af_nicole", "lang": "en-us", "speed": 0.92, "fallback": { "engine": "say", "voice": "Samantha", "rate": 165 } },
+    { "id": "australian-narrator", "label": "Australian narrator", "description": "Karen, a macOS voice that speaks Australian English.", "gender": "female", "accent": "Australian", "tone": ["clear"],
+      "engine": "say", "voice": "Karen", "lang": "en-au", "rate": 180 },
+    { "id": "australian-narrator-male", "label": "Australian narrator · Lee", "description": "Lee, a macOS voice that speaks Australian English.", "gender": "male", "accent": "Australian", "tone": ["clear"],
+      "engine": "say", "voice": "Lee", "lang": "en-au", "rate": 180 },
+    { "id": "indian-narrator", "label": "Indian narrator", "description": "Rishi, a macOS voice that speaks Indian English.", "gender": "male", "accent": "Indian", "tone": ["clear"],
+      "engine": "say", "voice": "Rishi", "lang": "en-in", "rate": 180 },
+    { "id": "indian-narrator-female", "label": "Indian narrator · Veena", "description": "Veena, a macOS voice that speaks Indian English.", "gender": "female", "accent": "Indian", "tone": ["clear"],
+      "engine": "say", "voice": "Veena", "lang": "en-in", "rate": 180 },
+    { "id": "system-voice", "label": "Mac system voice", "description": "macOS built-in voice. Always available, more robotic; use when the neural voices are not installed.", "gender": "female", "accent": "American", "tone": ["plain"],
+      "engine": "say", "voice": "Samantha", "rate": 185 }
+  ]
+}

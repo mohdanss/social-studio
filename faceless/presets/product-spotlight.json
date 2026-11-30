@@ -1,0 +1,27 @@
+{
+  "slug": "product-spotlight",
+  "label": "Product spotlight",
+  "description": "A faceless promo for one of our products: the problem, the product, three benefits, the call to action.",
+  "example_topic": "How Leafline reminds you to water before a plant wilts",
+  "seconds": [
+    30,
+    45
+  ],
+  "theme": "cobalt-ice",
+  "voice": "clear-explainer",
+  "captions": "auto",
+  "uses_product": true,
+  "structure": [
+    "title: the problem the audience feels, as a hook",
+    "kinetic: what it costs them today",
+    "icon or kinetic: introduce the product by name and what it is in one line",
+    "list or three scenes: three concrete benefits taken from the product file, never invented",
+    "outro: the call to action with the real domain from the product file"
+  ],
+  "pacing": {
+    "lead": 0.2,
+    "gap": 0.28,
+    "tail": 1.6
+  },
+  "guidance": "Use only claims, numbers and names from context/products/<product>/. Follow context/shared.md on honesty. The product's own accent colour is applied automatically when its file gives one."
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "myth-vs-fact",
+  "label": "Myth vs fact",
+  "description": "Bust a common belief: state the myth, show the fact, explain why people get it wrong.",
+  "example_topic": "Do we really only use 10% of our brains?",
+  "seconds": [
+    30,
+    50
+  ],
+  "theme": "cobalt-ice",
+  "voice": "clear-explainer",
+  "captions": "auto",
+  "structure": [
+    "title: the myth as people say it, with kicker \"MYTH\"",
+    "compare: left = myth, right = fact, narration states the fact plainly",
+    "one or two scenes explaining the evidence (stat, icon or kinetic)",
+    "kinetic: why the myth sticks around",
+    "outro: invite them to share a myth they want busted"
+  ],
+  "pacing": {
+    "lead": 0.25,
+    "gap": 0.3,
+    "tail": 1.3
+  },
+  "guidance": "Be fair to people who believed the myth. State the fact without hedging only when it is well established; otherwise say what the evidence shows."
+}

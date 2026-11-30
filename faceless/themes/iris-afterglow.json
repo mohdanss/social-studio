@@ -1,0 +1,72 @@
+{
+  "slug": "iris-afterglow",
+  "label": "Iris afterglow",
+  "description": "Lilac and ink with refracted rings and a diagonal wipe.",
+  "mood": [
+    "cinematic",
+    "warm"
+  ],
+  "appearance": "dark",
+  "palettes": {
+    "light": {
+      "bg": "#F5F0FC",
+      "bg2": "#EAE0F8",
+      "text": "#251D42",
+      "muted": "#574C73",
+      "accent": "#6236AA",
+      "accent2": "#3253A5",
+      "surface": "#E8DDF7",
+      "on_accent": "#FFFFFF"
+    },
+    "dark": {
+      "bg": "#201934",
+      "bg2": "#34234B",
+      "text": "#FAF4FF",
+      "muted": "#CBBDDE",
+      "accent": "#D3B3FF",
+      "accent2": "#ADC4FF",
+      "surface": "#412B5C",
+      "on_accent": "#201934"
+    }
+  },
+  "fonts": {
+    "display": "Fraunces",
+    "body": "Outfit",
+    "display_weight": 400,
+    "body_weight": 400,
+    "case": "none",
+    "tracking": "-0.03em"
+  },
+  "background": {
+    "style": "orbs",
+    "grain": 0.04,
+    "vignette": 0,
+    "grid": false
+  },
+  "motion": {
+    "enter": "rise",
+    "transition": "wipe",
+    "speed": 0.95,
+    "glow": false
+  },
+  "captions": {
+    "style": "pill",
+    "position": "bottom",
+    "max_words": 3
+  },
+  "emphasis": "color",
+  "chrome": {
+    "progress": false,
+    "letterbox": false
+  },
+  "audio": {
+    "music_tags": [
+      "cinematic",
+      "warm"
+    ],
+    "music_db": -22,
+    "transition_sfx": null,
+    "item_sfx": null,
+    "sfx_db": -18
+  }
+}

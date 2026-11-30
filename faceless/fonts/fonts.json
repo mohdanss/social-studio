@@ -1,0 +1,491 @@
+{
+  "version": 1,
+  "fonts": [
+    {
+      "family": "Inter",
+      "category": "sans",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "inter-400.woff2"
+        },
+        {
+          "weight": 600,
+          "file": "inter-400.woff2"
+        },
+        {
+          "weight": 800,
+          "file": "inter-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Poppins",
+      "category": "sans",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "poppins-400.woff2"
+        },
+        {
+          "weight": 600,
+          "file": "poppins-600.woff2"
+        },
+        {
+          "weight": 800,
+          "file": "poppins-800.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Montserrat",
+      "category": "sans",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "montserrat-400.woff2"
+        },
+        {
+          "weight": 600,
+          "file": "montserrat-400.woff2"
+        },
+        {
+          "weight": 800,
+          "file": "montserrat-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "DM Sans",
+      "category": "sans",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "dm-sans-400.woff2"
+        },
+        {
+          "weight": 600,
+          "file": "dm-sans-400.woff2"
+        },
+        {
+          "weight": 800,
+          "file": "dm-sans-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Manrope",
+      "category": "sans",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "manrope-400.woff2"
+        },
+        {
+          "weight": 600,
+          "file": "manrope-400.woff2"
+        },
+        {
+          "weight": 800,
+          "file": "manrope-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Plus Jakarta Sans",
+      "category": "sans",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "plus-jakarta-sans-400.woff2"
+        },
+        {
+          "weight": 600,
+          "file": "plus-jakarta-sans-400.woff2"
+        },
+        {
+          "weight": 800,
+          "file": "plus-jakarta-sans-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Space Grotesk",
+      "category": "sans",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "space-grotesk-400.woff2"
+        },
+        {
+          "weight": 600,
+          "file": "space-grotesk-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "space-grotesk-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Outfit",
+      "category": "sans",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "outfit-400.woff2"
+        },
+        {
+          "weight": 600,
+          "file": "outfit-400.woff2"
+        },
+        {
+          "weight": 800,
+          "file": "outfit-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Playfair Display",
+      "category": "serif",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "playfair-display-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "playfair-display-400.woff2"
+        },
+        {
+          "weight": 900,
+          "file": "playfair-display-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "DM Serif Display",
+      "category": "serif",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "dm-serif-display-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Fraunces",
+      "category": "serif",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "fraunces-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "fraunces-400.woff2"
+        },
+        {
+          "weight": 900,
+          "file": "fraunces-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Lora",
+      "category": "serif",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "lora-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "lora-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Libre Baskerville",
+      "category": "serif",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "libre-baskerville-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "libre-baskerville-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Cormorant Garamond",
+      "category": "serif",
+      "weights": [
+        {
+          "weight": 500,
+          "file": "cormorant-garamond-500.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "cormorant-garamond-500.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Bebas Neue",
+      "category": "condensed",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "bebas-neue-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Anton",
+      "category": "condensed",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "anton-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Oswald",
+      "category": "condensed",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "oswald-400.woff2"
+        },
+        {
+          "weight": 600,
+          "file": "oswald-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "oswald-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Archivo Black",
+      "category": "display",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "archivo-black-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Bricolage Grotesque",
+      "category": "display",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "bricolage-grotesque-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "bricolage-grotesque-400.woff2"
+        },
+        {
+          "weight": 800,
+          "file": "bricolage-grotesque-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Syne",
+      "category": "display",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "syne-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "syne-400.woff2"
+        },
+        {
+          "weight": 800,
+          "file": "syne-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Abril Fatface",
+      "category": "display",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "abril-fatface-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Nunito",
+      "category": "rounded",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "nunito-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "nunito-400.woff2"
+        },
+        {
+          "weight": 900,
+          "file": "nunito-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Quicksand",
+      "category": "rounded",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "quicksand-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "quicksand-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Fredoka",
+      "category": "rounded",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "fredoka-400.woff2"
+        },
+        {
+          "weight": 600,
+          "file": "fredoka-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "fredoka-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Caveat",
+      "category": "handwriting",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "caveat-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "caveat-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Patrick Hand",
+      "category": "handwriting",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "patrick-hand-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Permanent Marker",
+      "category": "handwriting",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "permanent-marker-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Kalam",
+      "category": "handwriting",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "kalam-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "kalam-700.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "JetBrains Mono",
+      "category": "mono",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "jetbrains-mono-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "jetbrains-mono-400.woff2"
+        },
+        {
+          "weight": 800,
+          "file": "jetbrains-mono-400.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    {
+      "family": "Space Mono",
+      "category": "mono",
+      "weights": [
+        {
+          "weight": 400,
+          "file": "space-mono-400.woff2"
+        },
+        {
+          "weight": 700,
+          "file": "space-mono-700.woff2"
+        }
+      ],
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    }
+  ]
+}

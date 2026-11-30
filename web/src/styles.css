@@ -1,0 +1,163 @@
+@import '@fontsource-variable/manrope';
+/* Headings: Fraunces (SIL Open Font License), a variable serif; the file is the same one the faceless font library ships. */
+@font-face { font-family: 'Fraunces'; src: url('/fonts/Fraunces.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* Theme tokens (R G B channels). Light is the default. data-theme is "light", "dark" or "auto" (follow the OS); index.html sets it before first paint. */
+:root {
+  --c-ground: 255 255 255;
+  --c-surface-1: 255 255 255;
+  --c-surface-2: 241 241 238;
+  --c-surface-hover: 233 233 229;
+  --c-contrast: 2 2 2;
+  --c-fg: 2 2 2;
+  --c-fg-2: 34 34 36;
+  --c-fg-3: 66 66 71;
+  --c-muted: 92 92 98;
+  /* Accent tokens (--c-accent, --c-on-accent, --c-glow-2, --a-ink-light, --a-ink-dark) come from the [data-accent] blocks below. */
+  --c-accent-ink: var(--a-ink-light); /* accent used as text/border/ring: darkened on light grounds so it stays readable */
+  --c-ink: 2 2 2;
+  --c-chrome-fg: 249 249 249;
+  --c-warn: 232 184 0;
+  --c-warn-ink: 128 90 0;
+  --c-danger: 190 30 30;
+  --glow-a: 0; --glow-b: 0; --dot-a: .07; /* light: plain ground, dots only (no colour glows) */
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --c-ground: 2 2 2; --c-surface-1: 20 20 21; --c-surface-2: 30 30 32; --c-surface-hover: 38 38 40;
+  --c-contrast: 249 249 249; --c-fg: 240 240 240; --c-fg-2: 218 222 227; --c-fg-3: 174 179 189; --c-muted: 134 134 143;
+  --c-accent-ink: var(--a-ink-dark); --c-warn-ink: 240 196 40; --c-danger: 248 113 113; --glow-a: .10; --glow-b: .07; --dot-a: .06; color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] {
+    --c-ground: 2 2 2; --c-surface-1: 20 20 21; --c-surface-2: 30 30 32; --c-surface-hover: 38 38 40;
+    --c-contrast: 249 249 249; --c-fg: 240 240 240; --c-fg-2: 218 222 227; --c-fg-3: 174 179 189; --c-muted: 134 134 143;
+    --c-accent-ink: var(--a-ink-dark); --c-warn-ink: 240 196 40; --c-danger: 248 113 113; --glow-a: .10; --glow-b: .07; --dot-a: .06; color-scheme: dark;
+  }
+}
+
+/* Platform brand colours: fixed by the platforms, but kept here so no colour lives in components. */
+:root {
+  --brand-linkedin: #0A66C2;
+  --brand-x: #000000;
+  --brand-instagram: linear-gradient(45deg, #F9CE34 0%, #EE2A7B 50%, #6228D7 100%);
+  --brand-facebook: #1877F2;
+}
+
+/* Accent themes. Pick one with data-accent on <html> (or on any element, e.g. a swatch). Add a theme by adding a block here and an entry in src/themes.js.
+   --c-accent: fill · --c-on-accent: text on that fill · --a-ink-light / --a-ink-dark: accent as text on light / dark grounds · --c-glow-2: second background glow · --c-chrome: sidebar / log panel ground, also the browser tab and installed-app colour */
+:root, [data-accent='mono'] { --c-accent: var(--c-contrast); --c-on-accent: var(--c-ground); --a-ink-light: 2 2 2; --a-ink-dark: 249 249 249; --c-glow-2: 128 128 128; --c-chrome: 2 2 2; }
+/* Chrome stays dark in both modes, so its monochrome accent stays white. */
+[data-accent='mono'] .bg-chrome, [data-accent='mono'].bg-primary { --c-accent: 249 249 249; --c-on-accent: 2 2 2; }
+[data-accent='lime'] { --c-accent: 190 232 74; --c-on-accent: 2 2 2; --a-ink-light: 2 2 2; --a-ink-dark: 190 232 74; --c-glow-2: 120 140 255; --c-chrome: 2 2 2; }
+[data-accent='violet']  { --c-accent: 167 139 250; --c-on-accent: 255 255 255; --a-ink-light: 109 40 217; --a-ink-dark: 196 181 253; --c-glow-2: 236 72 153; --c-chrome: 16 10 32; }
+[data-accent='ocean']   { --c-accent: 56 189 248;  --c-on-accent: 2 2 2; --a-ink-light: 3 105 161;  --a-ink-dark: 125 211 252; --c-glow-2: 45 212 191; --c-chrome: 5 17 30; }
+[data-accent='rose']    { --c-accent: 251 113 133; --c-on-accent: 2 2 2; --a-ink-light: 190 18 60;  --a-ink-dark: 253 164 175; --c-glow-2: 251 191 36; --c-chrome: 30 8 15; }
+[data-accent='emerald'] { --c-accent: 52 211 153;  --c-on-accent: 2 2 2; --a-ink-light: 4 120 87;   --a-ink-dark: 110 231 183; --c-glow-2: 56 189 248; --c-chrome: 4 22 16; }
+
+@layer base {
+  html, body, #root { min-height: 100%; }
+  body {
+    @apply bg-dark font-sans text-sm antialiased; color: rgb(var(--c-fg));
+    /* soft lime glow top-right, cool glow bottom-left, faint dot grid over the ground colour */
+    background-image:
+      radial-gradient(900px 520px at 92% -8%, rgb(var(--c-accent) / var(--glow-a)), transparent 70%),
+      radial-gradient(800px 500px at 8% 105%, rgb(var(--c-glow-2) / var(--glow-b)), transparent 70%),
+      radial-gradient(rgb(var(--c-contrast) / var(--dot-a)) 1px, transparent 1.2px);
+    background-size: auto, auto, 22px 22px;
+    background-attachment: fixed;
+  }
+  h1, h2, h3 { @apply font-display font-normal; } /* headings never go above weight 400 */
+  ::selection { background: rgb(var(--c-accent) / .85); color: rgb(var(--c-on-accent)); }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-primary; }
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--c-muted) / .5) transparent; }
+}
+
+@layer components {
+  .panel { @apply rounded-2xl border border-white/10 bg-surface-1 shadow-card; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[.14em] text-gray-500; }
+
+  .btn { @apply inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-white/15 bg-transparent px-3.5 text-[13px] font-semibold transition-colors hover:bg-white/5 disabled:pointer-events-none disabled:opacity-40; color: rgb(var(--c-fg)); }
+  .btn-primary { @apply border-transparent bg-primary hover:bg-primary/85; color: rgb(var(--c-on-accent)); }
+  .btn-primary:hover { background: rgb(var(--c-accent) / .85); }
+  .btn-danger { @apply text-danger hover:bg-danger/10; color: rgb(var(--c-danger)); }
+  .btn-sm { @apply h-7 rounded-sm px-2.5 text-xs; }
+  .btn-icon { @apply h-9 w-9 px-0; }
+
+  .input { @apply block w-full rounded-none border-0 bg-transparent py-2 text-sm placeholder:text-gray-500 focus:outline-none; }
+  .label { @apply flex flex-col gap-1.5 text-xs font-semibold text-gray-300; }
+
+  .pick { @apply rounded-xl border border-white/10 bg-surface-1 transition duration-300 hover:-translate-y-0.5 hover:border-white/30 hover:shadow-card; }
+  .pick-on { @apply border-primary bg-primary/10 ring-1 ring-primary; }
+
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full bg-white/[.07] px-2.5 py-0.5 text-[11px] font-semibold text-gray-300; }
+  .tab { @apply -mb-px rounded-t-lg border border-transparent px-3.5 py-2 text-[13px] font-semibold text-gray-500 transition-colors hover:text-white; }
+  .tab-on { @apply border-white/10 border-b-surface-1 bg-surface-1 text-white; }
+  .editor { @apply min-h-[460px] w-full resize-y rounded-lg border border-white/10 bg-dark p-4 font-mono text-[12.5px] leading-relaxed focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30; }
+}
+
+.md { @apply text-[14px] leading-relaxed text-gray-300; }
+.md > * + * { @apply mt-3; }
+.md h1, .md h2, .md h3, .md h4, .md h5, .md h6 { @apply font-sans font-bold not-italic text-white; }
+.md h1 { @apply text-3xl; } .md h2 { @apply mt-6 border-b border-white/10 pb-1.5 text-2xl; } .md h3 { @apply mt-5 text-lg; } .md h4, .md h5, .md h6 { @apply text-sm; }
+.md strong { @apply font-bold text-white; }
+.md a { @apply text-primary underline underline-offset-2; }
+.md ul, .md ol { @apply space-y-1 pl-5; } .md ul { list-style: disc; } .md ol { list-style: decimal; }
+.md li > ul, .md li > ol { @apply mt-1; }
+.md li.md-task { list-style: none; @apply -ml-5 flex flex-wrap items-baseline gap-2; }
+.md li.md-task > ul, .md li.md-task > ol { @apply ml-5 basis-full; }
+.md blockquote { @apply rounded-lg bg-white/5 px-4 py-3 text-gray-400; }
+.md .md-flash { @apply -mx-2 rounded-lg bg-primary/20 px-2 transition-colors; scroll-margin-top: 5rem; }
+.md h1, .md h2, .md h3 { scroll-margin-top: 5rem; }
+.md hr { @apply my-5 border-white/10; }
+.md .md-code { @apply rounded bg-white/10 px-1.5 py-0.5 font-mono text-[12px] text-white; }
+.md .md-pre { @apply overflow-x-auto rounded-lg border border-white/10 bg-surface-2 p-4 font-mono text-[12.5px]; }
+.md .md-table { @apply overflow-x-auto; }
+.md table { @apply w-full border-collapse text-left text-[13px]; }
+.md th, .md td { @apply border border-white/10 px-3 py-2 align-top; }
+.md th { @apply bg-white/5 font-bold text-white; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .pick:hover { transform: none; }
+}
+
+/* Underlined fields: no box, a 1px line that darkens on hover, and a 2px accent line that
+   grows in from the left on focus (drawn as a background so no extra markup is needed). Labels turn accent on focus. */
+.input {
+  border-bottom: 1px solid rgb(var(--c-muted) / .65);
+  background-image: linear-gradient(rgb(var(--c-accent-ink)), rgb(var(--c-accent-ink)));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 2px;
+  transition: border-color .3s ease-out, background-size .3s cubic-bezier(.16, 1, .3, 1);
+}
+.input:hover:not(:disabled) { border-bottom-color: rgb(var(--c-fg-3)); }
+.input:focus, .input:focus-visible { outline: none; box-shadow: none; background-size: 100% 2px; }
+.input:disabled { opacity: .4; cursor: not-allowed; }
+.label { transition: color .3s ease-out; }
+.label:focus-within { color: rgb(var(--c-accent-ink)); }
+textarea.input { padding-top: .5rem; padding-bottom: .5rem; }
+select.input {
+  appearance: none; cursor: pointer; padding-right: 1.75rem;
+  background-image: linear-gradient(rgb(var(--c-accent-ink)), rgb(var(--c-accent-ink))), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238b8f98' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: left bottom, right 2px center;
+  background-size: 0% 2px, 16px;
+}
+select.input:focus, select.input:focus-visible { background-size: 100% 2px, 16px; }
+select.input option { color: rgb(var(--c-fg)); background: rgb(var(--c-surface-1)); }
+/* A colour swatch is not a text field: keep it a small swatch. */
+.input[type='color'] { width: 3rem; padding: 2px; border: 1px solid rgb(var(--c-muted) / .65); background-image: none; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .input, .label { transition: none; } }
+
+/* Setup statuses describe readiness independently of the chosen brand accent. */
+.setup-ready { color: #15803d; }
+:root[data-theme='dark'] .setup-ready { color: #4ade80; }
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] .setup-ready { color: #4ade80; }
+}
+.setup-code { background: rgb(var(--c-surface-2)); color: rgb(var(--c-fg-2)); border: 1px solid rgb(var(--c-contrast) / .1); }

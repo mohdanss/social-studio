@@ -1,0 +1,72 @@
+{
+  "slug": "cobalt-ice",
+  "label": "Cobalt ice",
+  "description": "Ice blue and cobalt with faceted edges and a short lateral handoff.",
+  "mood": [
+    "bright",
+    "explainer"
+  ],
+  "appearance": "light",
+  "palettes": {
+    "light": {
+      "bg": "#EDF5FF",
+      "bg2": "#DCEAFF",
+      "text": "#111F42",
+      "muted": "#43577B",
+      "accent": "#244BD1",
+      "accent2": "#076B8A",
+      "surface": "#DCE8FC",
+      "on_accent": "#FFFFFF"
+    },
+    "dark": {
+      "bg": "#101932",
+      "bg2": "#18294D",
+      "text": "#F2F7FF",
+      "muted": "#B9C9E4",
+      "accent": "#A0B9FF",
+      "accent2": "#70D0EC",
+      "surface": "#20345D",
+      "on_accent": "#101932"
+    }
+  },
+  "fonts": {
+    "display": "Space Grotesk",
+    "body": "Inter",
+    "display_weight": 400,
+    "body_weight": 400,
+    "case": "none",
+    "tracking": "-0.03em"
+  },
+  "background": {
+    "style": "prism",
+    "grain": 0.03,
+    "vignette": 0,
+    "grid": false
+  },
+  "motion": {
+    "enter": "rise",
+    "transition": "slide",
+    "speed": 1.12,
+    "glow": false
+  },
+  "captions": {
+    "style": "pill",
+    "position": "bottom",
+    "max_words": 3
+  },
+  "emphasis": "color",
+  "chrome": {
+    "progress": false,
+    "letterbox": false
+  },
+  "audio": {
+    "music_tags": [
+      "bright",
+      "explainer"
+    ],
+    "music_db": -22,
+    "transition_sfx": null,
+    "item_sfx": null,
+    "sfx_db": -18
+  }
+}

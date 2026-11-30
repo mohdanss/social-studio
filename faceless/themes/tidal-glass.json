@@ -1,0 +1,72 @@
+{
+  "slug": "tidal-glass",
+  "label": "Tidal glass",
+  "description": "Sea-glass teal with layered waterlines and a slow dissolve.",
+  "mood": [
+    "calm",
+    "ambient"
+  ],
+  "appearance": "light",
+  "palettes": {
+    "light": {
+      "bg": "#EAF8F5",
+      "bg2": "#D6F0EA",
+      "text": "#133C3A",
+      "muted": "#365D58",
+      "accent": "#086A5F",
+      "accent2": "#164D70",
+      "surface": "#D1ECE6",
+      "on_accent": "#FFFFFF"
+    },
+    "dark": {
+      "bg": "#102D32",
+      "bg2": "#173E43",
+      "text": "#EDF9F7",
+      "muted": "#B4D2CD",
+      "accent": "#81E1CD",
+      "accent2": "#9CCCF7",
+      "surface": "#20474B",
+      "on_accent": "#102D32"
+    }
+  },
+  "fonts": {
+    "display": "DM Sans",
+    "body": "Manrope",
+    "display_weight": 400,
+    "body_weight": 400,
+    "case": "none",
+    "tracking": "-0.03em"
+  },
+  "background": {
+    "style": "gradient",
+    "grain": 0.03,
+    "vignette": 0,
+    "grid": false
+  },
+  "motion": {
+    "enter": "fade",
+    "transition": "fade",
+    "speed": 0.84,
+    "glow": false
+  },
+  "captions": {
+    "style": "pill",
+    "position": "bottom",
+    "max_words": 3
+  },
+  "emphasis": "color",
+  "chrome": {
+    "progress": false,
+    "letterbox": false
+  },
+  "audio": {
+    "music_tags": [
+      "calm",
+      "ambient"
+    ],
+    "music_db": -22,
+    "transition_sfx": null,
+    "item_sfx": null,
+    "sfx_db": -18
+  }
+}

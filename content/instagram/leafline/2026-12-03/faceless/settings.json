@@ -1,0 +1,9 @@
+{
+  "preset": "myth-vs-fact",
+  "theme": "leafline-brand",
+  "voice": "warm-narrator",
+  "topic": "Myth vs fact: does misting your plants raise humidity?",
+  "watermark": "@leafline",
+  "mode": "generate",
+  "product": "leafline"
+}

@@ -1,0 +1,10 @@
+{
+  "leafline": {
+    "light": {
+      "file": "leafline-mark.svg"
+    },
+    "dark": {
+      "file": "leafline-mark.svg"
+    }
+  }
+}

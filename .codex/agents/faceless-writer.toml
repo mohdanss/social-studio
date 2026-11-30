@@ -1,0 +1,5 @@
+name = "faceless-writer"
+description = "Writes the script for a faceless animated video (faceless/script.json) from a topic, adapts a person's own script into scenes without changing their words, or revises a script; also writes post.md. Never renders or publishes."
+developer_instructions = """
+Read .claude/agents/faceless-writer.md and follow it exactly: it is the shared source of these instructions. Its Claude front matter is not Codex configuration.
+"""

@@ -1,0 +1,300 @@
+/* Faceless player. Sizes are in --u (1% of the short side) so one layout works at 9:16, 4:5, 1:1 and 16:9.
+   Nothing here animates by itself: player.js sets every moving style from the current time, so frames are reproducible. */
+*, *::before, *::after { box-sizing: border-box; transition: none !important; animation: none !important; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+#fit { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#frame { position: relative; overflow: hidden; width: var(--W); height: var(--H); background: var(--bg); color: var(--text);
+  font-family: var(--body); font-weight: var(--bw); }
+#msg { position: fixed; inset: auto 12px 12px 12px; padding: 10px 14px; border-radius: 10px; background: rgba(0,0,0,.75); color: #fff;
+  font: 500 13px/1.4 -apple-system, sans-serif; }
+
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.backdrop {
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--bg);
+  --ink: color-mix(in srgb, var(--text) 19%, transparent);
+  --tint: color-mix(in srgb, var(--accent) 23%, var(--bg2));
+  --wash: color-mix(in srgb, var(--accent2) 14%, var(--bg2));
+}
+.backdrop-field, .backdrop-detail { position: absolute; inset: -8%; }
+.backdrop-detail { inset: 0; }
+
+/* Iris Afterglow — an off-axis pool of light with refracted rings at the edge. */
+.backdrop-orbs .backdrop-field {
+  background: radial-gradient(ellipse at 94% 8%, var(--tint), transparent 52%),
+    radial-gradient(ellipse at 3% 95%, var(--wash), transparent 49%);
+}
+.backdrop-orbs .backdrop-detail {
+  background: repeating-radial-gradient(ellipse at 101% -9%, transparent 0 6%, var(--ink) 6.15% 6.3%, transparent 6.5% 9%);
+  mask-image: radial-gradient(ellipse at 100% 0, #000, transparent 53%);
+}
+.bg-grid {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, var(--ink) 1px, transparent 1.5px);
+  background-size: calc(var(--u) * 3) calc(var(--u) * 3);
+  mask-image: radial-gradient(ellipse at 0 100%, #000, transparent 35%);
+}
+
+/* Tidal Glass — overlapping caustics and a fine waterline. */
+.backdrop-gradient .backdrop-field {
+  background: radial-gradient(ellipse at 81% 109%, var(--tint) 0 22%, var(--bg2) 31%, transparent 60%),
+    radial-gradient(ellipse at 9% -6%, var(--wash), transparent 48%);
+}
+.backdrop-gradient .backdrop-detail {
+  background: radial-gradient(ellipse 88% 59% at 78% 117%, transparent 97.4%, var(--ink) 98%, transparent 99%),
+    radial-gradient(ellipse 145% 52% at 0% -29%, transparent 97%, var(--ink) 98%, transparent 99%);
+}
+
+/* Drawing sheet — a folded drawing sheet with registration ticks on its margin. */
+.backdrop-paper .backdrop-field {
+  background: linear-gradient(151deg, var(--bg2) 15%, transparent 36%),
+    linear-gradient(153deg, transparent 73%, var(--wash) 73.1%, var(--bg2) 85%);
+}
+.backdrop-paper .backdrop-detail {
+  inset: 5%;
+  border: 1px solid var(--ink);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 5%) top left / 46% 9px no-repeat;
+  mask-image: linear-gradient(146deg, #000, transparent 27% 66%, #000);
+}
+
+/* Citrus Press — one cropped die-cut, offset by a second ink plate. */
+.backdrop-shapes .backdrop-field {
+  background: radial-gradient(circle at 94% 95%, var(--tint) 0 16%, transparent 16.2%),
+    linear-gradient(128deg, var(--wash), transparent 42%);
+}
+.backdrop-shapes .backdrop-detail {
+  background: repeating-linear-gradient(132deg, transparent 0 5px, var(--ink) 5px 6px);
+  mask-image: radial-gradient(circle at 103% 91%, #000 0 9%, transparent 9.1%);
+}
+
+/* Light leak — a directional light leak at the edge of a dark stage. */
+.backdrop-film .backdrop-field {
+  background: linear-gradient(116deg, var(--tint), transparent 23% 81%, var(--wash)),
+    radial-gradient(ellipse at 24% 12%, var(--bg2), transparent 60%);
+}
+.backdrop-film .backdrop-detail {
+  background: linear-gradient(116deg, transparent 9%, var(--ink) 9.1%, transparent 9.35% 10%, var(--ink) 10.1%, transparent 10.25%);
+  mask-image: linear-gradient(#000, transparent 66%);
+}
+
+/* Dry pigment, for legacy themes that use a chalk surface. */
+.backdrop-chalk .backdrop-field {
+  background: radial-gradient(ellipse at 0% 0%, var(--wash), transparent 53%),
+    radial-gradient(ellipse at 85% 112%, var(--tint), transparent 59%);
+}
+.backdrop-chalk .backdrop-detail {
+  background: repeating-linear-gradient(171deg, transparent 0 13px, var(--ink) 14px, transparent 15px 21px);
+  mask-image: radial-gradient(ellipse at 4% 105%, #000, transparent 45%);
+}
+
+/* Blueprint — a measured blueprint with secondary grid subdivisions. */
+.backdrop-grid .backdrop-field {
+  background: linear-gradient(155deg, var(--bg2), transparent 48%),
+    radial-gradient(ellipse at 99% 102%, var(--tint), transparent 53%);
+}
+.backdrop-grid .backdrop-detail {
+  --major: color-mix(in srgb, var(--text) 31%, transparent);
+  background-image: linear-gradient(var(--major) 2px, transparent 2px), linear-gradient(90deg, var(--major) 2px, transparent 2px),
+    linear-gradient(var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+  background-size: calc(var(--u) * 12) calc(var(--u) * 12), calc(var(--u) * 12) calc(var(--u) * 12),
+    calc(var(--u) * 3) calc(var(--u) * 3), calc(var(--u) * 3) calc(var(--u) * 3);
+  mask-image: radial-gradient(ellipse 57% 40% at 100% 100%, #000 24%, transparent),
+    radial-gradient(ellipse 58% 34% at 0 0, #000 20%, transparent);
+}
+.backdrop-grid .backdrop-detail::after {
+  content: ''; position: absolute; inset: 5%;
+  border: 2px solid var(--major);
+  background: radial-gradient(circle at 88% 88%, transparent 0 calc(var(--u) * 4), var(--major) calc(var(--u) * 4.2),
+    transparent calc(var(--u) * 4.4));
+}
+
+
+/* Contours — nested contour lines on opposing corners of a map. */
+.backdrop-contour .backdrop-field {
+  background: radial-gradient(ellipse at 1% 100%, var(--tint), transparent 48%),
+    radial-gradient(ellipse at 99% 6%, var(--wash), transparent 42%);
+}
+.backdrop-contour .backdrop-detail {
+  background: repeating-radial-gradient(ellipse 52% 31% at 7% 96%, transparent 0 8%, var(--ink) 8.2% 8.6%, transparent 9% 13%),
+    repeating-radial-gradient(ellipse 36% 53% at 101% 0%, transparent 0 10%, var(--ink) 10.3% 10.7%, transparent 11% 16%);
+  mask-image: linear-gradient(32deg, #000, transparent 35% 76%, #000);
+}
+
+/* Signal — a trace and timing marks parked below the content. */
+.backdrop-telemetry .backdrop-field {
+  background: radial-gradient(ellipse at 100% 94%, var(--tint), transparent 50%),
+    linear-gradient(164deg, var(--bg2), transparent 45%);
+}
+.backdrop-telemetry .backdrop-detail {
+  background: linear-gradient(var(--ink), var(--ink)) 50% 93% / 88% 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 50% 86% / 88% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 4%) 50% 93% / 88% 12% no-repeat;
+  mask-image: linear-gradient(90deg, transparent 4%, #000 21% 79%, transparent 96%);
+}
+.backdrop-telemetry .backdrop-detail::before {
+  content: ''; position: absolute; inset: 79% 7% 7%;
+  background: var(--accent); opacity: .45;
+  clip-path: polygon(0 70%, 28% 70%, 33% 44%, 45% 44%, 50% 76%, 68% 76%, 72% 20%, 83% 20%, 88% 54%, 100% 54%,
+    100% 56%, 87.8% 56%, 82.8% 22%, 72.2% 22%, 68.2% 78%, 49.8% 78%, 44.8% 46%, 33.2% 46%, 28.2% 72%, 0 72%);
+}
+
+/* Prism (Cobalt Ice) — hard crystal edges and softer layered folds. */
+.backdrop-prism .backdrop-field {
+  background: conic-gradient(from 215deg at 95% 11%, transparent 0 24deg, var(--tint) 24deg 49deg, var(--bg2) 49deg 73deg, transparent 73deg),
+    conic-gradient(from 32deg at 4% 97%, var(--wash) 0 29deg, var(--bg2) 29deg 53deg, transparent 53deg);
+  mask-image: linear-gradient(141deg, #000, transparent 37% 63%, #000);
+}
+.backdrop-prism .backdrop-detail {
+  background: linear-gradient(122deg, transparent 17%, var(--ink) 17.1%, transparent 17.35% 83%, var(--ink) 83.1%, transparent 83.35%);
+  mask-image: linear-gradient(#000, transparent 27% 69%, #000);
+}
+.backdrop-fold .backdrop-field {
+  background: radial-gradient(ellipse 95% 43% at 73% -7%, var(--tint) 19%, var(--bg2) 68%, transparent 68.5%),
+    radial-gradient(ellipse 97% 52% at 9% 112%, var(--wash) 42%, var(--bg2) 68%, transparent 68.5%);
+}
+.backdrop-fold .backdrop-detail {
+  background: radial-gradient(ellipse 94% 33% at 93% -8%, transparent 97%, var(--ink) 98%, transparent 99%),
+    radial-gradient(ellipse 80% 43% at 3% 119%, transparent 98%, var(--ink) 99%, transparent 100%);
+}
+.backdrop-solid { background: linear-gradient(180deg, var(--bg), var(--bg) 60%, var(--bg2)); }
+.grain { position: absolute; inset: 0; background-size: 256px 256px; mix-blend-mode: overlay; }
+.vignette { position: absolute; inset: 0; }
+
+.letterbox { position: absolute; left: 0; right: 0; height: 5.5%; background: #000; z-index: 6; }
+.progress { position: absolute; left: 0; top: 0; height: calc(var(--u) * .7); background: var(--accent); z-index: 7; transform-origin: 0 50%; width: 100%; }
+.watermark { position: absolute; left: 0; right: 0; text-align: center; z-index: 7; font: 700 calc(var(--u) * 2.6)/1 var(--body);
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted); opacity: .8; }
+.brand-logo { position: absolute; left: var(--pad-x); z-index: 7; display: grid; place-items: center;
+  padding: calc(var(--u) * .65); border-radius: calc(var(--u) * .55); }
+.brand-logo img { display: block; width: auto; height: calc(var(--u) * 4); max-width: calc(var(--u) * 22); object-fit: contain; }
+.watermark-branded { left: 37%; right: var(--pad-x); text-align: right; overflow-wrap: anywhere; }
+
+/* --- scenes ------------------------------------------------------------------------------------------------------ */
+.scene { position: absolute; inset: 0; display: none; padding: var(--pad-t) var(--pad-x) var(--pad-b); will-change: transform, opacity; }
+.scene > .inner { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: calc(var(--u) * 3.2); }
+.display { font-family: var(--display); font-weight: var(--dw); text-transform: var(--case); letter-spacing: var(--track); line-height: 1.04; }
+.glow .display.big, .glow .value { text-shadow: 0 0 calc(var(--u) * 2.4) color-mix(in srgb, var(--accent) 55%, transparent), 0 0 calc(var(--u) * .6) color-mix(in srgb, var(--accent) 40%, transparent); }
+.kicker { display: inline-block; padding: calc(var(--u) * 1.1) calc(var(--u) * 2.6); border-radius: 999px; background: var(--accent); color: var(--on-accent);
+  font: 800 calc(var(--u) * 3)/1 var(--body); letter-spacing: .12em; text-transform: uppercase; }
+.w { display: inline-block; white-space: pre; will-change: transform, opacity; }
+.em { color: var(--em-color); }
+.em-box .em { background: var(--accent); color: var(--on-accent); padding: 0 .12em; border-radius: .08em; }
+.em-underline .em { background: linear-gradient(transparent 70%, color-mix(in srgb, var(--accent) 55%, transparent) 70%); color: inherit; }
+.rule { width: calc(var(--u) * 18); height: calc(var(--u) * 1); border-radius: 99px; background: var(--accent); transform-origin: 50% 50%; }
+
+.kinetic .chunk { display: none; }
+.kinetic .chunk.on { display: block; }
+.kinetic .icon { font-size: calc(var(--u) * 16); line-height: 1; }
+
+.list .rows, .steps .rows { display: flex; flex-direction: column; gap: calc(var(--u) * 2.4); width: 100%; text-align: left; }
+.row { display: flex; align-items: center; gap: calc(var(--u) * 3); padding: calc(var(--u) * 2.2) calc(var(--u) * 3); border-radius: calc(var(--u) * 2.4);
+  background: var(--surface); font-size: calc(var(--u) * 5); line-height: 1.18; font-weight: var(--bw); }
+.badge { flex: none; width: calc(var(--u) * 8); height: calc(var(--u) * 8); border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: var(--on-accent); font: 800 calc(var(--u) * 4)/1 var(--display); }
+.steps .rows { gap: 0; }
+.steps .row { background: none; padding: calc(var(--u) * 1.6) 0; position: relative; }
+.steps .line { position: absolute; left: calc(var(--u) * 3.75); top: calc(var(--u) * 9.6); width: calc(var(--u) * .5); background: var(--accent); transform-origin: 50% 0; opacity: .7; }
+.list-title { font-size: calc(var(--u) * 7.2); }
+
+.stat .ringwrap { position: relative; display: grid; place-items: center; width: calc(var(--u) * 62); height: calc(var(--u) * 62); }
+.stat svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.stat .value { font: var(--dw) calc(var(--u) * 15)/1 var(--display); color: var(--accent); letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stat .label { font-size: calc(var(--u) * 5.6); line-height: 1.2; max-width: 92%; }
+
+.quote .mark { font: 700 calc(var(--u) * 30)/.6 Georgia, serif; color: var(--accent); height: calc(var(--u) * 13); }
+.quote .qt { font-size: calc(var(--u) * 7); line-height: 1.18; font-style: italic; }
+.quote .by { font-size: calc(var(--u) * 4); color: var(--muted); letter-spacing: .06em; }
+
+.compare .cards { display: flex; flex-direction: column; gap: calc(var(--u) * 3.4); width: 100%; }
+.landscape .compare .cards { flex-direction: row; }
+.card { flex: 1; padding: calc(var(--u) * 4) calc(var(--u) * 4.4); border-radius: calc(var(--u) * 3); background: var(--surface); text-align: left;
+  border: calc(var(--u) * .5) solid transparent; position: relative; }
+.card.right { border-color: var(--accent); }
+.card .lab { display: inline-block; position: relative; font: 800 calc(var(--u) * 3.4)/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.card.right .lab { color: var(--accent); }
+.card .strike { position: absolute; left: -4%; right: -4%; top: 50%; height: calc(var(--u) * .7); background: var(--accent2); transform-origin: 0 50%; }
+.card .txt { margin-top: calc(var(--u) * 2.2); font-size: calc(var(--u) * 6); line-height: 1.15; }
+
+.icon .glyph { position: relative; font-size: calc(var(--u) * 30); line-height: 1; }
+.icon .pulse { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 44); height: calc(var(--u) * 44); margin: calc(var(--u) * -22) 0 0 calc(var(--u) * -22);
+  border-radius: 50%; border: calc(var(--u) * .8) solid var(--accent); }
+.icon .txt { font-size: calc(var(--u) * 7.6); }
+
+.chart .bars { display: flex; flex-direction: column; gap: calc(var(--u) * 2.6); width: 100%; text-align: left; }
+.bar .top { display: flex; justify-content: space-between; font-size: calc(var(--u) * 4.4); margin-bottom: calc(var(--u) * 1.2); }
+.bar .num { font-family: var(--display); font-weight: var(--dw); font-variant-numeric: tabular-nums; }
+.bar .track { height: calc(var(--u) * 5); border-radius: 99px; background: var(--surface); overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 99px; background: var(--accent); transform-origin: 0 50%; }
+.bar.max .fill { background: var(--accent2); }
+
+.outro .txt { font-size: calc(var(--u) * 10); }
+.outro .sub { font-size: calc(var(--u) * 4.8); color: var(--muted); }
+.outro .cta { display: inline-flex; align-items: center; gap: calc(var(--u) * 2); padding: calc(var(--u) * 2.2) calc(var(--u) * 4.4); border-radius: 999px;
+  background: var(--accent); color: var(--on-accent); font: 800 calc(var(--u) * 4)/1 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+
+/* --- captions ---------------------------------------------------------------------------------------------------- */
+.captions {
+  position: absolute; left: var(--pad-x); right: var(--pad-x); z-index: 4;
+  display: flex; justify-content: center; pointer-events: none;
+}
+.captions .line {
+  --caption-white: #f8fafc;
+  --caption-ink: #101827;
+  max-width: 100%;
+  font: 700 calc(var(--u) * 5.5)/1.25 var(--body);
+  letter-spacing: 0;
+  text-align: center;
+}
+.captions .cw {
+  display: inline-block; max-width: 100%; overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.cap-pill .line {
+  padding: .2em .48em; border-radius: 1em;
+  background: var(--caption-ink); color: var(--caption-white);
+  box-shadow: inset 0 0 0 1px #ffffff33, 0 .14em .45em #0004;
+}
+.cap-pill .cw, .cap-spotlight .cw { padding-inline: .22em; }
+.cap-pill .cw.now {
+  background: var(--caption-white); color: var(--caption-ink);
+  border-radius: .6em;
+}
+.cap-box .line {
+  padding: .21em .45em; border-radius: .12em;
+  background: var(--accent); color: var(--on-accent);
+  box-shadow: 0 .12em .4em #0004;
+}
+.cap-box .cw.now, .cap-underline .cw.now {
+  text-decoration: underline;
+  text-decoration-thickness: .085em;
+  text-underline-offset: .16em;
+}
+.cap-plain .line, .cap-underline .line {
+  color: var(--text);
+  text-shadow: 0 0 .12em var(--bg), 0 .06em .24em var(--bg);
+}
+.cap-plain .cw.now {
+  color: var(--cap-now);
+}
+.cap-underline .line {
+  padding-bottom: .14em;
+}
+.cap-underline .cw.now {
+  text-decoration-color: var(--cap-now);
+}
+.cap-subtitle .line {
+  padding: .22em .52em; border-radius: .22em;
+  background: #101827eb; color: var(--caption-white);
+  font-size: calc(var(--u) * 5); font-weight: 600;
+}
+.cap-spotlight .line {
+  padding-inline: .22em;
+  color: var(--text);
+  text-shadow: 0 0 .12em var(--bg), 0 .06em .24em var(--bg);
+}
+.cap-spotlight .cw.now {
+  background: var(--accent); color: var(--on-accent);
+  border-radius: .18em; text-shadow: none;
+}
